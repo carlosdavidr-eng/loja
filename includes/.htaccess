@@ -1,0 +1,4 @@
+# 🛡️ Blindagem Loja - Nível Diretório
+# Impede o acesso direto a qualquer arquivo nesta pasta via navegador.
+Order deny,allow
+Deny from all

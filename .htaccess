@@ -1,0 +1,37 @@
+# 🛡️ PROTEÇÃO DE ARQUIVOS SENSÍVEIS (Blindagem Loja)
+# Bloqueia .env, .gitignore, .git, .md, .sql, .log e outros arquivos de sistema
+<FilesMatch "^\.env|.*\.sql$|.*\.log$|^\.agent|^\.git|^\.gitignore|.*\.md$|^\.vscode|^\.DS_Store">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Bloqueia listagem de diretórios
+Options -Indexes
+
+# Define index padrão
+DirectoryIndex index.php
+
+# 🌐 FORÇAR CODIFICAÇÃO UTF-8
+AddDefaultCharset UTF-8
+
+# 🔒 BLOQUEIO DE DIRETÓRIOS DE LÓGICA INTERNA
+# Impede que usuários acessem arquivos dentro de pastas de sistema via URL
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # 🔒 FORÇAR HTTPS (APENAS EM PRODUÇÃO - IGNORA NO LOCALHOST)
+    RewriteCond %{HTTP_HOST} !localhost
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https
+    RewriteCond %{HTTPS} off
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+    
+    # RewriteBase /
+    
+    # Bloqueia acesso a src, includes, logs, tmp (Recursivo e Insensível a Caso)
+    RewriteRule ^(src|includes|logs|tmp|scripts)(\/.*)?$ - [F,L,NC]
+    
+    # REGRAS DE ROTEAMENTO (Se necessário)
+    # RewriteCond %{REQUEST_FILENAME} !-f
+    # RewriteCond %{REQUEST_FILENAME} !-d
+    # RewriteRule ^([^\.]+)$ $1.php [NC,L]
+</IfModule>

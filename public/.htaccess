@@ -1,0 +1,7 @@
+# Proteção profunda de servidor e assets
+<FilesMatch "^\.env|^\.git|^\.htaccess|^\.htpasswd|.*\.py$">
+    Require all denied
+</FilesMatch>
+
+# Desabilita listagem de diretórios
+Options -Indexes

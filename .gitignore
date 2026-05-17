@@ -1,0 +1,44 @@
+# PHP e Dependências
+vendor/
+composer.lock
+composer.phar
+
+# Logs e Misc
+*.log
+.DS_Store
+.agent/
+*.zip
+tmp/
+*.gz
+*.sql
+
+# Configurações de Ambiente (Segredos)
+.env*
+! .env.example
+includes/db_credentials.php (se houver)
+
+# IDEs e Ferramentas
+.vscode/
+.idea/
+.gemini/
+
+# Scripts de Automação e Deploy (Contêm credenciais)
+scripts/
+deploy.py
+*.py
+db_migrate.php
+db_export_bridge.php
+cleanup_server.php
+check_pix_db.php
+update_pix_final.php
+ftp_finalize.py
+
+# Storage
+storage/
+!storage/.gitkeep
+
+# Legado (Remover se não houver mais arquivos Node)
+node_modules/
+.next/
+build/
+dist/
